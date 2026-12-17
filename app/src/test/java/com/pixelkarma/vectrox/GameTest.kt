@@ -86,17 +86,51 @@ class GameTest {
         assertTrue(game.board.activeWall(game.player))
     }
 
-    @Test fun sparkyCanPatrolAroundCornersAndHitTheTrailAnchor() {
+    @Test fun sparkyCanCrossTheTrailAnchorWithoutCostingALife() {
         val game = quietGame()
         val spark = game.sparks.single()
         game.steer(Direction.UP)
         advance(game, 0.25)
         spark.cell = game.anchor - 1
         spark.heading = Direction.RIGHT
-        advance(game, 0.1)
+        spark.movement = 0.9
+        game.tick(1.0 / 120)
+
+        assertEquals(game.anchor, spark.cell)
+        assertEquals(Phase.PLAYING, game.phase)
+        assertEquals(3, game.lives)
+        assertTrue(game.trail.isNotEmpty())
+    }
+
+    @Test fun aSparkyHittingThePlayerCostsALife() {
+        val game = quietGame()
+        game.sparks.single().apply {
+            cell = game.player - 1
+            heading = Direction.RIGHT
+            movement = 0.9
+        }
+        game.tick(1.0 / 120)
+
         assertEquals(Phase.DEATH, game.phase)
         assertEquals(2, game.lives)
+    }
 
+    @Test fun walkingIntoASparkyCostsALifeEvenIfItWouldMoveOnTheSameTick() {
+        val game = quietGame()
+        game.steer(Direction.RIGHT)
+        advance(game, 7.0 / 120)
+        game.sparks.single().apply {
+            cell = game.player + 1
+            heading = Direction.RIGHT
+            movement = 0.9
+        }
+        game.tick(1.0 / 120)
+
+        assertEquals(Phase.DEATH, game.phase)
+        assertEquals(2, game.lives)
+    }
+
+    @Test fun sparkyCanPatrolAroundCorners() {
         val patrol = Game(random = Random(20))
         advance(patrol, 5.1)
         val patroller = patrol.sparks.single()

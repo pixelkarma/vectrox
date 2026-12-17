@@ -148,20 +148,21 @@ internal class Game(
                 player = destination
                 trail += destination
                 board.cells[destination] = Board.TRAIL
-                if (sparks.any { it.cell == anchor }) loseLife("A Sparky hit your trail.")
             }
             Board.TRAIL -> loseLife("You crossed your own trail.")
             Board.WALL -> {
-                if (trail.isNotEmpty()) {
-                    player = destination
-                    if (sparks.any { it.cell == destination }) loseLife("A Sparky caught you.")
-                    else if (batons.any { touches(it.x, it.y, it.angle, it.radius, Board.TRAIL) }) {
+                if (trail.isEmpty() && !board.activeWall(destination)) {
+                    stopPlayer()
+                    return
+                }
+                player = destination
+                when {
+                    sparks.any { it.cell == player } -> loseLife("A Sparky caught you.")
+                    trail.isEmpty() -> anchor = player
+                    batons.any { touches(it.x, it.y, it.angle, it.radius, Board.TRAIL) } ->
                         loseLife("A Baton hit your trail.")
-                    } else completeCut()
-                } else if (board.activeWall(destination)) {
-                    player = destination
-                    anchor = destination
-                } else stopPlayer()
+                    else -> completeCut()
+                }
             }
             else -> stopPlayer()
         }
@@ -271,9 +272,9 @@ internal class Game(
     }
 
     private fun checkSpark(spark: Spark): Boolean {
-        if (spark.cell == player) loseLife("A Sparky caught you.")
-        else if (trail.isNotEmpty() && spark.cell == anchor) loseLife("A Sparky hit your trail.")
-        return phase == Phase.DEATH
+        if (spark.cell != player) return false
+        loseLife("A Sparky caught you.")
+        return true
     }
 
     private fun updateBaton(baton: Baton, seconds: Double) {

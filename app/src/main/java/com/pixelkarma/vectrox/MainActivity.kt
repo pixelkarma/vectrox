@@ -397,7 +397,7 @@ class MainActivity : Activity() {
             addView(paragraph("The spinning Baton bounces through open space. If it touches your live trail, you lose a life."))
             space(12)
             addView(paragraph("SPARKY", ARCADE_GOLD))
-            addView(paragraph("Sparkies patrol the edges. Keep them away from you and from the start of your trail."))
+            addView(paragraph("Sparkies patrol the edges. You lose a life if one touches you. Your trail is safe from Sparkies."))
             space(12)
             addView(paragraph("Your high score updates when you complete a level."))
             space(16)
