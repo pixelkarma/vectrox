@@ -6,6 +6,7 @@ import android.util.Log
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 
 internal class RunStore(context: Context) {
@@ -13,7 +14,6 @@ internal class RunStore(context: Context) {
 
     fun read(game: Game): Boolean {
         return try {
-            if (!file.exists()) return false
             DataInputStream(file.openRead().buffered()).use { input ->
                 require(input.readInt() == FORMAT)
                 val level = input.readInt()
@@ -35,6 +35,8 @@ internal class RunStore(context: Context) {
                 game.restore(RunSnapshot(level, lives, score, player, pattern, cells, batons, sparks))
             }
             true
+        } catch (_: FileNotFoundException) {
+            false
         } catch (error: IOException) {
             Log.w("VECTROX", "Could not read saved game.", error)
             false

@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">VECTROX</string>
-    <style name="Theme.Vectrox" parent="android:style/Theme.Material.NoActionBar">
+    <style name="Theme.Vectrox" parent="Theme.Vectrox.Base" />
+    <style name="Theme.Vectrox.Base" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#111111</item>
         <item name="android:fontFamily">@font/pixeloid_mono</item>
         <item name="android:colorAccent">#E5B955</item>

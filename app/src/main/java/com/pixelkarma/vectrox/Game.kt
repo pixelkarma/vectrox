@@ -51,6 +51,7 @@ internal class Game(
     var remaining = 3.0
         private set
     private var movement = 0.0
+    private var nextRun: Game? = null
 
     val batons = mutableListOf<Baton>()
     val sparks = mutableListOf<Spark>()
@@ -350,13 +351,18 @@ internal class Game(
         return false
     }
 
-    fun nextLevel(): Game = Game(Board(board.width, board.height), random, playCue).also {
-        it.level = level + 1
-        it.score = score
-        it.lives = lives
-        it.batons.clear()
-        it.sparks.clear()
-        it.spawnEnemies()
+    fun nextLevel(): Game {
+        check(phase == Phase.LEVEL_COMPLETE)
+        nextRun?.let { return it }
+        return Game(Board(board.width, board.height), random, playCue).also {
+            it.level = level + 1
+            it.score = score
+            it.lives = lives
+            it.batons.clear()
+            it.sparks.clear()
+            it.spawnEnemies()
+            nextRun = it
+        }
     }
 
     fun restore(snapshot: RunSnapshot) {
