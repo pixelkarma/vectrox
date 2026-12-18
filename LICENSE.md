@@ -4,7 +4,7 @@ Version 1.0 · December 2026 · Author pixelkarma
 
 ## 1. Reference use
 
-The owner of VECTROX (“the Owner”) grants you a worldwide, royalty-free, nonexclusive license to read and study the VECTROX for Android source code. You may make the private working copies needed for that purpose. You may use AI tools to analyze the code and explain how it works, provided they process it only for your reference use. This license grants no permission to train or fine-tune models on the code.
+pixelkarma (“the Owner”) grants you a worldwide, royalty-free, nonexclusive license to read and study the original VECTROX source code. You may make the private working copies needed for that purpose. You may use AI tools to analyze the code and explain how it works, provided they process it only for your reference use. This license grants no permission to train or fine-tune models on the code.
 
 ## 2. Build your own
 
@@ -16,7 +16,7 @@ You may not fork, modify, publish, redistribute, or incorporate VECTROX’s prot
 
 The VECTROX name belongs to the Owner. You may refer to VECTROX by name to identify or discuss it. This license grants no right to use VECTROX as your own product or brand name or to imply endorsement.
 
-The VECTROX logo, app icon, artwork, and audio owned by the Owner are excluded from this license.
+Product logos, app icons, splash screens, artwork, audio, and bundled app icons are excluded from this license. Where the artwork features Simon, he does not authorize use of his image or likeness, including extracting, adapting, or recreating it with AI for use in another work.
 
 ## 4. Other rights
 
